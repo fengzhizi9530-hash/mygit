@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>短信验证码登录</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 登录页面 -->
+    <div id="login-page" class="page active">
+      <div class="card">
+        <h1>📱 短信登录</h1>
+        <p class="subtitle">请输入手机号获取验证码</p>
+        
+        <form id="login-form">
+          <div class="form-group">
+            <label for="phone">手机号码</label>
+            <div class="input-wrapper">
+              <span class="prefix">+86</span>
+              <input 
+                type="tel" 
+                id="phone" 
+                name="phone" 
+                placeholder="请输入11位手机号"
+                maxlength="11"
+                autocomplete="tel"
+              >
+            </div>
+            <span class="error-msg" id="phone-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="code">验证码</label>
+            <div class="code-wrapper">
+              <input 
+                type="text" 
+                id="code" 
+                name="code" 
+                placeholder="请输入6位验证码"
+                maxlength="6"
+                autocomplete="off"
+              >
+              <button 
+                type="button" 
+                id="send-btn" 
+                class="btn-send"
+                disabled
+              >
+                获取验证码
+              </button>
+            </div>
+            <span class="error-msg" id="code-error"></span>
+          </div>
+
+          <button type="submit" class="btn-primary" id="login-btn" disabled>
+            登录
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 信息收集页面 -->
+    <div id="info-page" class="page">
+      <div class="card">
+        <h1>📝 完善信息</h1>
+        <p class="subtitle">验证成功，请完善您的个人信息</p>
+        
+        <form id="info-form">
+          <div class="form-group">
+            <label for="name">姓名</label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              placeholder="请输入您的姓名"
+              maxlength="20"
+              autocomplete="name"
+            >
+            <span class="error-msg" id="name-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="occupation">职业</label>
+            <select id="occupation" name="occupation">
+              <option value="">请选择职业</option>
+              <option value="学生">🎓 学生</option>
+              <option value="工程师">💻 工程师</option>
+              <option value="教师">📚 教师</option>
+              <option value="医生">🏥 医生</option>
+              <option value="设计师">🎨 设计师</option>
+              <option value="销售">💼 销售</option>
+              <option value="自由职业">🌟 自由职业</option>
+              <option value="其他">🔧 其他</option>
+            </select>
+            <span class="error-msg" id="occupation-error"></span>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            提交
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 成功页面 -->
+    <div id="success-page" class="page">
+      <div class="card success-card">
+        <div class="success-icon">✅</div>
+        <h1>提交成功</h1>
+        <p class="subtitle">您的信息已成功保存</p>
+        <button type="button" class="btn-primary" onclick="location.reload()">
+          返回首页
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 加载遮罩 -->
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+    <p>处理中...</p>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

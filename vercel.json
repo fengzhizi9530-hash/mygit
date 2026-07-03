@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "name": "aliyun-sms-auth",
+  "builds": [
+    {
+      "src": "api/index.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/public/$1"
+    }
+  ],
+  "env": {
+    "ALIYUN_ACCESS_KEY_ID": "@aliyun_access_key_id",
+    "ALIYUN_ACCESS_KEY_SECRET": "@aliyun_access_key_secret",
+    "ALIYUN_TEMPLATE_CODE": "@aliyun_template_code",
+    "ALIYUN_SIGN_NAME": "@aliyun_sign_name"
+  }
+}

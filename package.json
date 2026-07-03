@@ -1,0 +1,35 @@
+{
+  "name": "aliyun-sms-auth",
+  "version": "1.0.0",
+  "description": "阿里云短信认证 + 信息收集 Web 应用（Vercel Serverless 版）",
+  "main": "api/index.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "@alicloud/dysmsapi20170525": "^2.0.24",
+    "@alicloud/openapi-client": "^0.4.12",
+    "@alicloud/tea-util": "^1.4.9",
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "aliyun",
+    "sms",
+    "authentication",
+    "nodejs",
+    "express",
+    "vercel",
+    "serverless"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.x"
+  }
+}

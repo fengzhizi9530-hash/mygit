@@ -1,0 +1,20 @@
+{
+  "aliyun": {
+    "accessKeyId": "your-access-key-id",
+    "accessKeySecret": "your-access-key-secret",
+    "templateCode": "SMS_xxxxxx",
+    "signName": "阿里云短信测试"
+  },
+  "server": {
+    "port": 3000,
+    "cors": {
+      "origin": "*",
+      "methods": ["GET", "POST"]
+    }
+  },
+  "sms": {
+    "codeLength": 6,
+    "expireMinutes": 5,
+    "intervalSeconds": 60
+  }
+}
